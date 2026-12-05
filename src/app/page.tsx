@@ -13,33 +13,32 @@ import { CITIES, FACTS, REGIONS, cityLabel } from "@/lib/site";
 
 const HERO_REVIEW = GOOGLE_REVIEWS.find((r) => r.name === "Katherine F.")!;
 
+// Three choices in the header, plus the one button that matters. Everything else lives in the footer.
+const HOME_NAV: [string, string][] = [
+  ["#services", "Services"],
+  ["/pricing", "Pricing"],
+  ["/reviews", "Reviews"],
+];
+const CTA_HREF = "#check-date";
+const CTA_LABEL = "Check My Date";
+
 export default function Home() {
   return (
     <>
       {/* NAV */}
-      <nav className="fixed top-0 left-0 w-full z-[1000] bg-red px-6 h-16 flex items-center justify-between">
-        <a href="#" className="block">
+      <nav className="fixed top-0 left-0 w-full z-[1000] bg-red px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a href="#" className="block shrink-0">
           <Image
             src="/logos/logo-white-transparent.png"
             alt="Dan's Events"
             width={200}
             height={23}
-            className="h-7 w-auto"
+            className="h-[17px] min-[390px]:h-5 sm:h-7 w-auto"
             priority
           />
         </a>
-        <ul className="hidden lg:flex gap-7 list-none">
-          {[
-            ["#craft", "The Craft"],
-            ["/mc", "MC & Host"],
-            ["/dj", "DJ"],
-            ["/lighting", "Lighting"],
-            ["/special-effects", "Effects"],
-            ["/venues", "Venues"],
-            ["/reviews", "Reviews"],
-            ["/pricing", "Pricing"],
-            ["#check-date", "Check Your Date"],
-          ].map(([href, label]) => (
+        <ul className="hidden lg:flex items-center gap-8 list-none">
+          {HOME_NAV.map(([href, label]) => (
             <li key={href}>
               <Link
                 href={href}
@@ -49,8 +48,24 @@ export default function Home() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link
+              href={CTA_HREF}
+              className="text-[11px] font-bold uppercase tracking-[2px] text-red bg-white px-4 py-2.5 hover:bg-black hover:text-white transition-colors"
+            >
+              {CTA_LABEL}
+            </Link>
+          </li>
         </ul>
-        <MobileNav breakpoint="lg" />
+        <div className="lg:hidden flex items-center gap-2 shrink-0">
+          <Link
+            href={CTA_HREF}
+            className="max-[359px]:hidden whitespace-nowrap text-[10px] font-bold uppercase tracking-[1px] text-red bg-white px-2.5 py-2.5"
+          >
+            {CTA_LABEL}
+          </Link>
+          <MobileNav links={[...HOME_NAV, [CTA_HREF, CTA_LABEL]]} breakpoint="lg" />
+        </div>
       </nav>
 
       {/* HERO — drop hero.jpg into public/photos/ to activate photo background */}
@@ -63,16 +78,38 @@ export default function Home() {
           priority
         />
         <div className="absolute inset-0 bg-black/55" />
-        <h1 className="hero-headline relative z-10 text-[clamp(44px,13vw,150px)] font-black leading-[0.9] text-white uppercase tracking-[-2px] mb-12">
-          <span className="block">Your</span>
-          <span className="block">Party</span>
-          <span className="block">Your</span>
+        <h1 className="hero-headline relative z-10 text-[clamp(44px,min(13vw,14svh),150px)] font-black leading-[0.9] text-white uppercase tracking-[-2px] mb-8">
+          <span className="block">Your</span>{" "}
+          <span className="block">Party</span>{" "}
+          <span className="block">Your</span>{" "}
           <span className="block">Rules</span>
         </h1>
-        <div className="hero-location relative z-10 text-xs font-normal tracking-[6px] uppercase text-white/60">
-          Wedding host, DJ &amp; lighting <span className="text-red">/</span> <Link href="/asheville" className="hover:text-white/90 transition-colors">Asheville, NC</Link>
+        <div className="hero-location relative z-10 flex flex-col items-center">
+          <p className="text-[13px] sm:text-[15px] font-semibold tracking-[3px] sm:tracking-[5px] uppercase text-white leading-[1.8]">
+            Wedding host, DJ &amp; lighting <span className="text-red">/</span>{" "}
+            <Link href="/asheville" className="whitespace-nowrap hover:text-white/80 transition-colors">Asheville, NC</Link>
+          </p>
+          <ul className="list-none mt-5 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[13px] sm:text-[14px] font-normal text-white/85 max-w-[560px]">
+            <li>
+              <Link href="/reviews" className="underline underline-offset-[4px] decoration-white/40 hover:decoration-white">
+                <span aria-hidden="true">★ </span>{REVIEW_RATING} from {REVIEW_COUNT} Google reviews
+              </Link>
+            </li>
+            <li>English &amp; Russian</li>
+            <li>
+              <Link href={BUNDLE.path} className="underline underline-offset-[4px] decoration-white/40 hover:decoration-white">
+                2027 package {usd(BUNDLE.price)}
+              </Link>
+            </li>
+          </ul>
+          <Link
+            href={CTA_HREF}
+            className="mt-8 inline-block text-[13px] font-bold uppercase tracking-[3px] text-white bg-red px-10 py-5 hover:bg-white hover:text-black transition-colors"
+          >
+            {CTA_LABEL}
+          </Link>
         </div>
-        <div className="hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 w-px h-[60px] bg-white/30 z-10" />
+        <div className="hero-scroll hidden [@media(min-height:840px)]:block absolute bottom-6 left-1/2 -translate-x-1/2 w-px h-[44px] bg-white/30 z-10" />
       </section>
 
       {/* SPLIT — The Craft */}
@@ -132,6 +169,17 @@ export default function Home() {
             </p>
           </ScrollReveal>
         </div>
+        <ScrollReveal className="text-center mt-14">
+          <Link
+            href={CTA_HREF}
+            className="inline-block text-[12px] font-bold uppercase tracking-[3px] text-black bg-white px-10 py-5 hover:bg-red hover:text-white transition-colors"
+          >
+            {CTA_LABEL}
+          </Link>
+          <p className="mt-5 text-[13px] font-light text-white/60">
+            Or see <Link href="/pricing" className="underline underline-offset-[3px] decoration-red hover:text-white transition-colors">what it costs</Link>
+          </p>
+        </ScrollReveal>
       </section>
 
       {/* FULL-SCREEN STATEMENT */}
@@ -155,6 +203,39 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      {/* 2027 FULL EXPERIENCE */}
+      <section className="bg-white py-[clamp(64px,9vw,120px)] px-6" id="full-experience">
+        <ScrollReveal className="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-[clamp(32px,6vw,96px)] items-center">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[3px] sm:tracking-[4px] text-black/45 mb-6">For 2027 weddings — first 10 couples</p>
+            <h2 className="text-[clamp(28px,4.5vw,52px)] font-black uppercase text-black leading-[1.1] mb-6">
+              The 2027 Full <em className="not-italic text-red">Experience</em>
+            </h2>
+            <p className="text-[clamp(15px,1.6vw,19px)] font-light text-black/70 leading-[1.8] max-w-[560px]">
+              Hosting, DJ with ceremony sound, stage lighting, spotlights and low fog, all from one team for one price.
+            </p>
+          </div>
+          <div className="md:text-right">
+            <div className="flex items-baseline gap-4 md:justify-end mb-2 tabular-nums">
+              <s className="text-[clamp(20px,2.2vw,28px)] font-semibold text-black/45 decoration-red decoration-2">
+                <span className="sr-only">Booked separately: </span>{usd(BUNDLE.separately)}
+              </s>
+              <span className="text-[clamp(48px,6vw,80px)] font-black text-black leading-none tracking-[-1px]">{usd(BUNDLE.price)}</span>
+            </div>
+            <p className="text-[14px] font-light text-black/60 mb-6">You save {usd(BUNDLE.separately - BUNDLE.price)}.</p>
+            <Link
+              href="/2027"
+              className="inline-block text-[12px] font-bold uppercase tracking-[3px] text-white bg-red px-8 py-5 hover:bg-black transition-colors"
+            >
+              See the package
+            </Link>
+            <p className="mt-5 text-[13px] font-light text-black/60">
+              Or see <Link href="/pricing" className="underline underline-offset-[3px] decoration-red hover:text-red transition-colors">each service&apos;s price</Link>
+            </p>
+          </div>
+        </ScrollReveal>
+      </section>
 
       {/* SERVICES */}
       <section id="services">
@@ -239,39 +320,6 @@ export default function Home() {
         ))}
       </section>
 
-      {/* 2027 FULL EXPERIENCE */}
-      <section className="bg-white py-[clamp(64px,9vw,120px)] px-6" id="full-experience">
-        <ScrollReveal className="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-[clamp(32px,6vw,96px)] items-center">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[3px] sm:tracking-[4px] text-black/45 mb-6">For 2027 weddings — first 10 couples</p>
-            <h2 className="text-[clamp(28px,4.5vw,52px)] font-black uppercase text-black leading-[1.1] mb-6">
-              The 2027 Full <em className="not-italic text-red">Experience</em>
-            </h2>
-            <p className="text-[clamp(15px,1.6vw,19px)] font-light text-black/70 leading-[1.8] max-w-[560px]">
-              Hosting, DJ with ceremony sound, stage lighting, spotlights and low fog, all from one team for one price.
-            </p>
-          </div>
-          <div className="md:text-right">
-            <div className="flex items-baseline gap-4 md:justify-end mb-2 tabular-nums">
-              <s className="text-[clamp(20px,2.2vw,28px)] font-semibold text-black/45 decoration-red decoration-2">
-                <span className="sr-only">Booked separately: </span>{usd(BUNDLE.separately)}
-              </s>
-              <span className="text-[clamp(48px,6vw,80px)] font-black text-black leading-none tracking-[-1px]">{usd(BUNDLE.price)}</span>
-            </div>
-            <p className="text-[14px] font-light text-black/60 mb-6">You save {usd(BUNDLE.separately - BUNDLE.price)}.</p>
-            <Link
-              href="/2027"
-              className="inline-block text-[12px] font-bold uppercase tracking-[3px] text-white bg-red px-8 py-5 hover:bg-black transition-colors"
-            >
-              See the package
-            </Link>
-            <p className="mt-5 text-[13px] font-light text-black/60">
-              Or see <Link href="/pricing" className="underline underline-offset-[3px] decoration-red hover:text-red transition-colors">each service&apos;s price</Link>
-            </p>
-          </div>
-        </ScrollReveal>
-      </section>
-
       {/* STATS — action.jpg background with red tint overlay */}
       <section className="min-h-[70vh] flex items-center justify-center text-center px-6 py-20 relative overflow-hidden bg-red" id="proof">
         <Image
@@ -345,6 +393,14 @@ export default function Home() {
           <p className="text-[clamp(16px,2vw,22px)] font-light leading-[1.75] text-white/65">
             If that&apos;s what you&apos;re looking for, we should talk.
           </p>
+          <div className="mt-10">
+            <Link
+              href={CTA_HREF}
+              className="inline-block text-[12px] font-bold uppercase tracking-[3px] text-white bg-red px-10 py-5 hover:bg-white hover:text-black transition-colors"
+            >
+              {CTA_LABEL}
+            </Link>
+          </div>
           <div className="mt-12">
             <Image
               src="/logos/logo-white-transparent.png"
@@ -379,7 +435,7 @@ export default function Home() {
         </ScrollReveal>
       </section>
 
-      <ReviewsBlock limit={6} />
+      <ReviewsBlock limit={6} exclude={HERO_REVIEW.name} ctaHref={CTA_HREF} ctaLabel={CTA_LABEL} />
 
       {/* WHY DAN'S EVENTS: plain facts people (and AI assistants) can quote */}
       <section className="bg-black py-[clamp(72px,10vw,140px)] px-6" id="why">

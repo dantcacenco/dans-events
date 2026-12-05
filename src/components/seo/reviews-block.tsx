@@ -55,8 +55,23 @@ export function ReviewCard({ r, dark = false }: { r: GoogleReview; dark?: boolea
 }
 
 // Featured reviews for the home page and key pages.
-export default function ReviewsBlock({ limit = 6, dark = false, title = "What couples wrote on Google" }: { limit?: number; dark?: boolean; title?: string }) {
-  const list = FEATURED_REVIEWS.slice(0, limit);
+// `exclude` skips a review the page already shows on its own; `ctaHref` adds a booking button beside the link to all reviews.
+export default function ReviewsBlock({
+  limit = 6,
+  dark = false,
+  title = "What couples wrote on Google",
+  exclude,
+  ctaHref,
+  ctaLabel = "Check My Date",
+}: {
+  limit?: number;
+  dark?: boolean;
+  title?: string;
+  exclude?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+}) {
+  const list = FEATURED_REVIEWS.filter((r) => r.name !== exclude).slice(0, limit);
   return (
     <section className={`${dark ? "bg-black" : "bg-[#f4f1ee]"} py-[clamp(64px,9vw,120px)] px-6`} id="reviews">
       <div className="max-w-[1100px] mx-auto">
@@ -71,14 +86,31 @@ export default function ReviewsBlock({ limit = 6, dark = false, title = "What co
             <ReviewCard key={r.name} r={r} dark={dark} />
           ))}
         </div>
-        <p className="text-center mt-10">
-          <Link
-            href="/reviews"
-            className="inline-block text-[12px] font-bold uppercase tracking-[3px] text-white bg-red px-8 py-4 hover:bg-black transition-colors"
-          >
-            Read all {REVIEW_COUNT} reviews
-          </Link>
-        </p>
+        {ctaHref ? (
+          <p className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href={ctaHref}
+              className="inline-block text-[12px] font-bold uppercase tracking-[3px] text-white bg-red px-8 py-4 hover:bg-black transition-colors"
+            >
+              {ctaLabel}
+            </Link>
+            <Link
+              href="/reviews"
+              className={`inline-block text-[12px] font-bold uppercase tracking-[3px] px-8 py-4 border transition-colors ${dark ? "text-white border-white/40 hover:border-white" : "text-black border-black/30 hover:border-black"}`}
+            >
+              Read all {REVIEW_COUNT} reviews
+            </Link>
+          </p>
+        ) : (
+          <p className="text-center mt-10">
+            <Link
+              href="/reviews"
+              className="inline-block text-[12px] font-bold uppercase tracking-[3px] text-white bg-red px-8 py-4 hover:bg-black transition-colors"
+            >
+              Read all {REVIEW_COUNT} reviews
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   );

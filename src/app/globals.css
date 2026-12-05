@@ -39,7 +39,7 @@ body {
 
 .hero-location {
   opacity: 0;
-  animation: heroIn 1s ease forwards 1s;
+  animation: heroIn 0.8s ease forwards 0.5s;
 }
 
 .hero-scroll {
