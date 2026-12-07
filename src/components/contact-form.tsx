@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { normalizePhone } from "@/lib/phone";
 
-export default function ContactForm({ interest }: { interest?: string } = {}) {
+export default function ContactForm({ interest, compact = false }: { interest?: string; compact?: boolean } = {}) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [phoneError, setPhoneError] = useState("");
 
@@ -53,13 +53,16 @@ export default function ContactForm({ interest }: { interest?: string } = {}) {
     );
   }
 
+  const labelPad = compact ? "pt-3" : "pt-5";
+  const inputPad = compact ? "py-1 pb-3" : "py-2 pb-5";
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white p-[clamp(32px,5vw,60px)] w-full max-w-[520px] reveal visible"
+      className={`bg-white ${compact ? "p-5 sm:p-8" : "p-[clamp(32px,5vw,60px)]"} w-full max-w-[520px] reveal visible`}
     >
       <div>
-        <label htmlFor="cd-name" className="block text-[10px] font-bold uppercase tracking-[3px] text-black/35 pt-5">
+        <label htmlFor="cd-name" className={`block text-[10px] font-bold uppercase tracking-[3px] text-black/35 ${labelPad}`}>
           Your Name
         </label>
         <input
@@ -68,11 +71,11 @@ export default function ContactForm({ interest }: { interest?: string } = {}) {
           name="name"
           placeholder="First & Last"
           required
-          className="w-full border-none outline-none text-base font-medium text-black py-2 pb-5 bg-transparent placeholder:text-black/20"
+          className={`w-full border-none outline-none text-base font-medium text-black bg-transparent placeholder:text-black/20 ${inputPad}`}
         />
       </div>
       <div className="border-t border-black/[0.08]">
-        <label htmlFor="cd-phone" className="block text-[10px] font-bold uppercase tracking-[3px] text-black/35 pt-5">
+        <label htmlFor="cd-phone" className={`block text-[10px] font-bold uppercase tracking-[3px] text-black/35 ${labelPad}`}>
           Phone
         </label>
         <input
@@ -86,7 +89,7 @@ export default function ContactForm({ interest }: { interest?: string } = {}) {
           aria-invalid={phoneError ? true : undefined}
           aria-describedby={phoneError ? "cd-phone-error" : undefined}
           onInput={() => phoneError && setPhoneError("")}
-          className="w-full border-none outline-none text-base font-medium text-black py-2 pb-5 bg-transparent placeholder:text-black/20"
+          className={`w-full border-none outline-none text-base font-medium text-black bg-transparent placeholder:text-black/20 ${inputPad}`}
         />
         {phoneError && (
           <p id="cd-phone-error" role="alert" className="text-red text-xs font-medium -mt-3 pb-4">
@@ -95,7 +98,7 @@ export default function ContactForm({ interest }: { interest?: string } = {}) {
         )}
       </div>
       <div className="border-t border-black/[0.08]">
-        <label htmlFor="cd-date" className="block text-[10px] font-bold uppercase tracking-[3px] text-black/35 pt-5">
+        <label htmlFor="cd-date" className={`block text-[10px] font-bold uppercase tracking-[3px] text-black/35 ${labelPad}`}>
           Event Date
         </label>
         <input
@@ -103,11 +106,11 @@ export default function ContactForm({ interest }: { interest?: string } = {}) {
           id="cd-date"
           name="date"
           required
-          className="w-full border-none outline-none text-base font-medium text-black py-2 pb-5 bg-transparent"
+          className={`w-full border-none outline-none text-base font-medium text-black bg-transparent ${inputPad}`}
         />
       </div>
       <div className="border-t border-black/[0.08]">
-        <label htmlFor="cd-venue" className="block text-[10px] font-bold uppercase tracking-[3px] text-black/35 pt-5">
+        <label htmlFor="cd-venue" className={`block text-[10px] font-bold uppercase tracking-[3px] text-black/35 ${labelPad}`}>
           Venue
         </label>
         <input
@@ -115,13 +118,13 @@ export default function ContactForm({ interest }: { interest?: string } = {}) {
           id="cd-venue"
           name="venue"
           placeholder="Venue name or 'still deciding'"
-          className="w-full border-none outline-none text-base font-medium text-black py-2 pb-5 bg-transparent placeholder:text-black/20"
+          className={`w-full border-none outline-none text-base font-medium text-black bg-transparent placeholder:text-black/20 ${inputPad}`}
         />
       </div>
       <button
         type="submit"
         disabled={status === "sending"}
-        className="bg-black text-white border-none text-[13px] font-bold uppercase tracking-[4px] py-6 cursor-pointer w-full hover:bg-red transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className={`bg-black text-white border-none text-[13px] font-bold uppercase tracking-[4px] ${compact ? "py-5 mt-1" : "py-6"} cursor-pointer w-full hover:bg-red transition-colors disabled:opacity-50 disabled:cursor-not-allowed`}
       >
         {status === "sending" ? "Sending..." : status === "error" ? "Try Again" : "Check Availability"}
       </button>

@@ -1,4 +1,4 @@
-import FloatingDateButton from "@/components/floating-date-button";
+import { SiteNav } from "@/components/site-chrome";
 import Image from "next/image";
 import Link from "next/link";
 import VenueName from "@/components/seo/venue-name";
@@ -11,18 +11,7 @@ export default function RuHostingLocationPage({ data }: { data: HostingLocationD
   return (
     <>
       {/* NAV */}
-      <nav className="fixed top-0 left-0 w-full z-[1000] bg-black border-b border-white/[0.08] px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="block min-w-0">
-          <Image src="/logos/logo-white-transparent.png" alt="Dan's Events" width={200} height={23} className="h-7 w-auto max-w-full object-contain object-left" priority />
-        </Link>
-        <ul className="hidden md:flex gap-8 list-none">
-          <li><Link href="/#craft" className="text-[11px] font-medium uppercase tracking-[2px] text-white/50 hover:text-white transition-colors">The Craft</Link></li>
-          <li><Link href="/#services" className="text-[11px] font-medium uppercase tracking-[2px] text-white/50 hover:text-white transition-colors">Services</Link></li>
-          <li><Link href="/#proof" className="text-[11px] font-medium uppercase tracking-[2px] text-white/50 hover:text-white transition-colors">Reviews</Link></li>
-          <li><Link href="/#check-date" className="text-[11px] font-medium uppercase tracking-[2px] text-white/50 hover:text-white transition-colors">Check Your Date</Link></li>
-        </ul>
-      </nav>
-      <FloatingDateButton href="/#check-date" label="Проверить дату" />
+      <SiteNav lang="ru" />
 
       {/* HERO */}
       <section className="min-h-[70vh] bg-red flex flex-col justify-center items-center text-center px-6 pt-24 pb-16 relative overflow-hidden">
@@ -37,7 +26,7 @@ export default function RuHostingLocationPage({ data }: { data: HostingLocationD
             {data.heroTagline}
           </p>
           <div className="mt-12">
-            <Link href="/#check-date" className="inline-block bg-black text-white text-[13px] font-bold uppercase tracking-[4px] px-10 py-5 hover:bg-white hover:text-black transition-colors">
+            <Link href="/ru#check-date" className="inline-block bg-black text-white text-[13px] font-bold uppercase tracking-[4px] px-10 py-5 hover:bg-white hover:text-black transition-colors">
               Проверить дату
             </Link>
           </div>
@@ -145,7 +134,7 @@ export default function RuHostingLocationPage({ data }: { data: HostingLocationD
           <p className="text-[clamp(14px,1.6vw,18px)] font-light text-white/70 max-w-[500px] mx-auto mb-10 leading-relaxed">
             Субботы в сезон разбирают за 12 и более месяцев вперёд. Закрепите свою дату, пока это не сделал кто-то другой.
           </p>
-          <Link href="/#check-date" className="inline-block bg-black text-white text-[13px] font-bold uppercase tracking-[4px] px-10 py-5 hover:bg-white hover:text-black transition-colors">
+          <Link href="/ru#check-date" className="inline-block bg-black text-white text-[13px] font-bold uppercase tracking-[4px] px-10 py-5 hover:bg-white hover:text-black transition-colors">
             Проверить дату
           </Link>
         </ScrollReveal>
@@ -182,7 +171,7 @@ export default function RuHostingLocationPage({ data }: { data: HostingLocationD
 
       {/* FOOTER */}
       <footer className="bg-black py-16 px-6 text-center border-t border-white/[0.06]">
-        <Link href="/" className="inline-block mb-4">
+        <Link href="/ru" className="inline-block mb-4">
           <Image src="/logos/logo-white-transparent.png" alt="Dan's Events" width={200} height={23} className="h-8 w-auto mx-auto object-contain" />
         </Link>
         <div className="text-[11px] font-normal uppercase tracking-[6px] text-white/30 mb-8">

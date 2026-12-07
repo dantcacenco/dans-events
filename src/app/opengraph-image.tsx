@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { FACTS } from "@/lib/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -31,81 +32,37 @@ export default function Image() {
             background: "#BC3021",
           }}
         />
-        {/* Top-right review badge */}
+        {/* Top-right brand name */}
         <div
           style={{
             position: "absolute",
-            top: 80,
+            top: 72,
             right: 80,
-            fontSize: 13,
+            fontSize: 22,
             fontWeight: 700,
-            color: "rgba(255,255,255,0.35)",
-            letterSpacing: "4px",
+            color: "rgba(255,255,255,0.6)",
+            letterSpacing: "6px",
           }}
         >
-          40+ FIVE-STAR GOOGLE REVIEWS
+          {"DAN'S EVENTS"}
         </div>
-        {/* Main title — two separate spans instead of <br /> */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            marginBottom: 28,
-          }}
-        >
-          <span
-            style={{
-              fontSize: 112,
-              fontWeight: 900,
-              color: "white",
-              lineHeight: 0.88,
-              letterSpacing: "-4px",
-              textTransform: "uppercase",
-            }}
-          >
-            {"DAN'S"}
-          </span>
-          <span
-            style={{
-              fontSize: 112,
-              fontWeight: 900,
-              color: "white",
-              lineHeight: 0.88,
-              letterSpacing: "-4px",
-              textTransform: "uppercase",
-            }}
-          >
-            EVENTS
+        {/* Main line, one word per row */}
+        <div style={{ display: "flex", flexDirection: "column", marginBottom: 36 }}>
+          {["LIGHTS.", "SOUND.", "ACTION."].map((word) => (
+            <span key={word} style={{ fontSize: 124, fontWeight: 900, color: "white", lineHeight: 0.94, letterSpacing: "-3px" }}>
+              {word}
+            </span>
+          ))}
+        </div>
+        {/* Role, then the smaller proof line */}
+        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          <div style={{ width: 14, height: 14, borderRadius: "50%", background: "#BC3021", flexShrink: 0 }} />
+          <span style={{ fontSize: 30, fontWeight: 700, color: "white", letterSpacing: "2px" }}>
+            {FACTS.role.toUpperCase()}
           </span>
         </div>
-        {/* Subtitle row with red dot */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "16px",
-          }}
-        >
-          <div
-            style={{
-              width: 12,
-              height: 12,
-              borderRadius: "50%",
-              background: "#BC3021",
-              flexShrink: 0,
-            }}
-          />
-          <span
-            style={{
-              fontSize: 18,
-              fontWeight: 400,
-              color: "rgba(255,255,255,0.55)",
-              letterSpacing: "8px",
-              textTransform: "uppercase",
-            }}
-          >
-            WEDDING DJ &amp; MC — ASHEVILLE, NC
-          </span>
+        <div style={{ display: "flex", marginTop: 14, fontSize: 22, color: "rgba(255,255,255,0.65)", letterSpacing: "2px" }}>
+          {FACTS.proof}
         </div>
       </div>
     ),

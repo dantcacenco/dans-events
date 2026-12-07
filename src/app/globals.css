@@ -100,3 +100,12 @@ body {
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
 .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+/* Menu drawer slides in from the left */
+@keyframes drawerIn {
+  from { transform: translateX(-100%); }
+}
+
+.drawer-in {
+  animation: drawerIn 0.22s ease-out;
+}

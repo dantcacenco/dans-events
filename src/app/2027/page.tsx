@@ -122,7 +122,7 @@ export default function FullExperience2027Page() {
               <span className="block text-red">Experience</span>
             </h1>
             <p className="text-[clamp(16px,1.8vw,22px)] font-light text-white/80 max-w-[560px] mx-auto leading-[1.6] mt-8">
-              Hosting, music and lights from one team, for one price.
+              Lights. Sound. Action. One team, one price, one bombastic night.
             </p>
             <div className="mt-10 flex flex-col items-center gap-3">
               <div className="flex items-baseline justify-center gap-5 tabular-nums">

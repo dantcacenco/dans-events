@@ -9,11 +9,13 @@ const montserrat = Montserrat({
 });
 
 import { BASE_URL, CITIES, FACTS } from "@/lib/site";
-import { REVIEW_COUNT, REVIEW_RATING } from "@/lib/reviews";
+import { REVIEW_RATING } from "@/lib/reviews";
 import { BUNDLE, SERVICE_PRICES } from "@/lib/pricing";
 
-const SITE_TITLE = "Dan's Events: Wedding MC, DJ & Lighting, Asheville NC";
-const SITE_DESCRIPTION = `Wedding host (MC) in English and Russian, DJ, warm lighting, low fog and cold sparks from one Asheville team. Rated ${REVIEW_RATING} from ${REVIEW_COUNT} Google reviews.`;
+const SITE_TITLE = "Dan's Events: Wedding MC, DJ, Sound & Lighting, Asheville";
+// Link previews carry the hero wording; the page title keeps the search keywords.
+const SHARE_TITLE = `Dan's Events: ${FACTS.role}`;
+const SITE_DESCRIPTION = `${FACTS.tagline} ${FACTS.role} (English and Russian), Asheville NC. ${FACTS.proof}. ${REVIEW_RATING} on Google.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -24,17 +26,17 @@ export const metadata: Metadata = {
     languages: { "en-US": BASE_URL, "ru-RU": `${BASE_URL}/ru` },
   },
   openGraph: {
-    title: SITE_TITLE,
+    title: SHARE_TITLE,
     description: SITE_DESCRIPTION,
     type: "website",
     locale: "en_US",
     url: BASE_URL,
     siteName: "Dan's Events",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Dan's Events: wedding MC, DJ and lighting" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${FACTS.tagline} Dan's Events: ${FACTS.role}` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
+    title: SHARE_TITLE,
     description: SITE_DESCRIPTION,
     images: ["/opengraph-image"],
   },
@@ -51,6 +53,7 @@ const jsonLd = {
       "@type": ["LocalBusiness", "EntertainmentBusiness"],
       "@id": `${BASE_URL}/#business`,
       name: "Dan's Events",
+      slogan: FACTS.tagline,
       description:
         "Wedding entertainment from Asheville, NC: a wedding host (MC, tamada) in English and Russian, DJ and ceremony sound, warm-white wedding lighting, low fog and cold spark effects, planned and run by one team.",
       url: BASE_URL,

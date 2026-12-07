@@ -88,6 +88,13 @@ export default function AboutPage() {
           ],
         },
         {
+          h2: "What I've learned",
+          p: [
+            "Most couples don't come to me knowing exactly what they want. They come with a feeling: \"We want our guests to have the best night of their lives.\" That's my specialty. Not just the music or the mic, but the room: the aunt who said she wasn't going to dance closing down the floor, and two families who met today hugging like they've known each other for years.",
+            "You don't get that from a playlist. You get that from someone who spent 20 years learning how to read people, connect people and create the conditions where joy happens naturally.",
+          ],
+        },
+        {
           h2: "Who hires us",
           p: [
             `Couples who want their guests to have the best night of their lives, and who do not want to manage five vendors to get there. Many of our couples come from Russian, Ukrainian and Moldovan families and want a host who can carry both languages and both sets of traditions. Many do not, and simply want a host who makes a room of strangers feel like one family.`,

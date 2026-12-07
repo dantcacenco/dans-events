@@ -41,26 +41,6 @@ export const MAIN_FAQ: QA[] = [
   },
 ];
 
-// Short answers for the home page (the full answers live on /faq).
-export const HOME_FAQ: QA[] = [
-  {
-    q: "What does it cost?",
-    a: `Hosting ${price("/mc")}, sound package ${price("/dj")}, lighting from ${price("/lighting")}. The 2027 package with all three plus low fog is ${usd(BUNDLE.price)}.`,
-  },
-  {
-    q: "How early should we reach out?",
-    a: "As soon as you have a date. Saturdays from May to October go first.",
-  },
-  {
-    q: "Do you travel?",
-    a: "Yes: Western NC, Upstate SC, Charlotte, the Triad and East Tennessee, and farther for the right wedding.",
-  },
-  {
-    q: "Can you host in English and Russian?",
-    a: "Yes. Both languages, switched at the right moments, so both families feel at home.",
-  },
-];
-
 // About-page questions (different from /faq so each page answers its own questions).
 export const ABOUT_FAQ: QA[] = [
   {

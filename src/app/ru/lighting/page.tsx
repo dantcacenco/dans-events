@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteNav } from "@/components/site-chrome";
 import { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -42,21 +43,7 @@ export default function RuLightingPage() {
   return (
     <div className={s.page}>
       {/* ── НАВИГАЦИЯ ───────────────────────────────────────────────── */}
-      <nav className={s.nav}>
-        <div className={`${s.wrap} ${s.navIn}`}>
-          <Link href="/ru" className={s.navBrand}>
-            <span className={s.navBrandMain}>Dan&apos;s Events</span>
-            <span className={s.navBrandSep}>/</span>
-            <span className={s.navBrandSub}>Освещение</span>
-          </Link>
-          <div className={s.navLinks}>
-            <a href="#difference" className={s.navLink}>Наше отличие</a>
-            <a href="#collections" className={s.navLink}>Коллекции</a>
-            <a href="#process" className={s.navLink}>Процесс</a>
-            <a href="#inquire" className={`${s.navLink} ${s.navCta}`}>Запрос</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNav lang="ru" current="/ru/lighting" tone="night" />
 
       {/* ── ГЕРОЙ ───────────────────────────────────────────────────── */}
       <header className={s.hero}>
@@ -369,7 +356,7 @@ export default function RuLightingPage() {
             Мы расскажем, что возможно.
           </p>
           <div className={s.reveal}>
-            <Link href="/#check-date" className={s.btn}>Начать разговор</Link>
+            <Link href="/ru#check-date" className={s.btn}>Начать разговор</Link>
           </div>
           <div className={`${s.scarcity} ${s.reveal}`}>
             Мы берём ограниченное число свадеб за сезон &middot; Осень в горах бронируется первой

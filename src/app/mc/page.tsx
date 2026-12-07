@@ -34,7 +34,7 @@ const COMPARISONS = [
     moment: "Before the Toast",
     theirs: "\"OK so next up we have the maid of honor speech. Sarah, come on up!\"",
     theirsResult: "Sarah walks up with shaky hands. Room keeps chatting.",
-    mine: "\"I need everyone's attention for this next part, because someone very special is about to share something from the heart. If you've ever met Sarah, you know she's the kind of friend who drops everything when you call — the kind of person who makes everyone around her feel like they matter. Ashley chose Sarah as her maid of honor for a reason. Give her the kind of welcome that lets her know this whole room has her back.\"",
+    mine: "\"I need everyone's attention for this next part, because someone very special is about to share something from the heart. If you've ever met Sarah, you know she's the kind of friend who drops everything when you call — the kind of person who makes everyone around her feel like they matter. Ashley chose Sarah as her maid of honor for a reason — and you're about to hear why. Give her the kind of welcome that lets her know this whole room has her back.\"",
     mineResult: "Standing ovation before Sarah says a single word. She delivers the speech of her life.",
   },
 ];

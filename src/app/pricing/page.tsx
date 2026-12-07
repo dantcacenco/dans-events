@@ -140,12 +140,12 @@ export default function PricingPage() {
         <section className="bg-white py-[clamp(80px,12vw,160px)] px-6">
           <ScrollReveal className="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-[clamp(40px,6vw,96px)] items-center">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[4px] text-black/45 mb-6">For 2027 weddings</p>
+              <p className="text-[10px] font-bold uppercase tracking-[3px] sm:tracking-[4px] text-black/45 mb-6">Lights. Sound. Action. / 2027 weddings</p>
               <h2 className="text-[clamp(28px,4.5vw,52px)] font-black uppercase text-black leading-[1.1] mb-8">
                 The 2027 Full <em className="not-italic text-red">Experience</em>
               </h2>
               <p className="text-[clamp(15px,1.6vw,19px)] font-light text-black/70 leading-[1.8] mb-5">
-                Hosting, sound package, two wash lights, two spotlights and low fog, all from one team for one price.
+                Hosting, sound package, two wash lights, two spotlights and low fog: one bombastic night from one team, for one price.
               </p>
               <p className="text-[clamp(15px,1.6vw,19px)] font-light text-black/70 leading-[1.8]">
                 For our first {BUNDLE.spots}{" "}couples of 2027, as a thank-you for every couple we&apos;ve served.

@@ -56,18 +56,32 @@ export function cityLabel(c: City): string {
   return `${c.name}, ${c.stateAbbr}`;
 }
 
-// Main navigation (header) and the larger link hub in the footer.
-export const NAV_LINKS: [string, string][] = [
-  ["/mc", "MC & Host"],
-  ["/dj", "DJ"],
-  ["/lighting", "Lighting"],
-  ["/special-effects", "Effects"],
-  ["/venues", "Venues"],
-  ["/areas", "Areas"],
-  ["/reviews", "Reviews"],
-  ["/pricing", "Pricing"],
-];
+// The one header menu, on every page in both languages (Dan, 2026-12-07: plain words only).
+// Effects, venues, areas and the 2027 package are linked from the footer instead.
+export const MENU = {
+  en: {
+    links: [
+      ["/mc", "MC"],
+      ["/dj", "DJ & Sound"],
+      ["/lighting", "Lighting"],
+      ["/pricing", "Pricing"],
+      ["/reviews", "Reviews"],
+    ] as [string, string][],
+    date: { href: "/#check-date", label: "Check My Date" },
+  },
+  ru: {
+    links: [
+      ["/ru/the-host", "Ведущий"],
+      ["/ru/the-dj", "Диджей и звук"],
+      ["/ru/lighting", "Свет"],
+      ["/ru#pricing", "Цены"],
+      ["/ru#reviews", "Отзывы"],
+    ] as [string, string][],
+    date: { href: "/ru#check-date", label: "Проверить дату" },
+  },
+};
 
+// The larger link hub in the footer.
 export const SERVICE_LINKS: [string, string][] = [
   ["/mc", "Wedding MC & host"],
   ["/dj", "Wedding DJ"],
@@ -94,6 +108,11 @@ export const FACTS = {
   name: "Dan's Events",
   owner: "Dan Tcacenco",
   base: "Asheville, North Carolina",
+  tagline: "Lights. Sound. Action.",
+  // Hero wording and event count, from Dan, 2026-12-07.
+  role: "Wedding Production + MC in two languages",
+  eventsHosted: "60+",
+  proof: "60+ bombastic events on the East Coast",
   languages: ["English", "Russian"],
   // From Dan's booking records (Notion wedding pages), checked 2026-10-28.
   season2026Events: 20,

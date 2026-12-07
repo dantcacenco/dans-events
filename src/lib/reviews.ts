@@ -373,6 +373,11 @@ export const FEATURED_REVIEWS = FEATURED_REVIEW_NAMES.map((n) => GOOGLE_REVIEWS.
   (r): r is GoogleReview => Boolean(r && r.text),
 );
 
+// The three on the home page: short, about the hosting and the sound (full text, unedited).
+export const HOME_REVIEWS = ["Wendy G.", "Ben O.", "Tatyana V."]
+  .map((n) => GOOGLE_REVIEWS.find((r) => r.name === n))
+  .filter((r): r is GoogleReview => Boolean(r && r.text));
+
 // Shown beside the prices on /pricing: reviews about hosting (full text, unedited).
 export const HOSTING_REVIEWS = ["Tatyana V.", "Sophia I.", "Diana D."]
   .map((n) => GOOGLE_REVIEWS.find((r) => r.name === n))

@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 
 // Click to play: only the poster downloads with the page, and sound never starts on its own.
 // Sized as a page hero: a tall crop of the poster on phones, then the whole 16:9 frame once it plays.
-export default function Showreel({ src, poster }: { src: string; poster: string }) {
+export default function Showreel({ src, poster, lang = "en" }: { src: string; poster: string; lang?: "en" | "ru" }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
   return (
@@ -18,12 +18,12 @@ export default function Showreel({ src, poster }: { src: string; poster: string 
         controls={started}
         onPlay={() => setStarted(true)}
         className={`absolute inset-0 w-full h-full ${started ? "object-contain" : "object-cover object-[center_10%]"}`}
-        aria-label="Showreel: Dan hosting a wedding"
+        aria-label={lang === "ru" ? "Видео: Дэн ведёт свадьбу" : "Showreel: Dan hosting a wedding"}
       />
       {!started && (
         <button
           type="button"
-          aria-label="Play the showreel"
+          aria-label={lang === "ru" ? "Смотреть видео" : "Play the showreel"}
           onClick={() => {
             setStarted(true);
             void ref.current?.play();

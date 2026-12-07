@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import s from "./lighting.module.css";
-import { SiteFooter } from "@/components/site-chrome";
+import { SiteNav, SiteFooter } from "@/components/site-chrome";
 import { LIGHTING_PAGE_REVIEW as LIGHTING_REVIEW } from "@/lib/review-quotes";
 // No Google review mentions the lighting yet, so the quote is a real review about the whole night.
 
@@ -52,22 +52,7 @@ export default function LightingPage() {
   return (
     <div className={s.page}>
       {/* ── NAV ─────────────────────────────────────────────────────── */}
-      <nav className={s.nav}>
-        <div className={`${s.wrap} ${s.navIn}`}>
-          <Link href="/" className={s.navBrand}>
-            <span className={s.navBrandMain}>Dan&apos;s Events</span>
-            <span className={s.navBrandSep}>/</span>
-            <span className={s.navBrandSub}>Lighting</span>
-          </Link>
-          <div className={s.navLinks}>
-            <a href="#difference" className={s.navLink}>The Difference</a>
-            <a href="#process" className={s.navLink}>Process</a>
-            <Link href="/wedding-uplighting" className={s.navLink}>Guide</Link>
-            <Link href="/special-effects" className={s.navLink}>Effects</Link>
-            <a href="#inquire" className={`${s.navLink} ${s.navCta}`}>Inquire</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNav current="/lighting" tone="night" />
 
       {/* ── HERO ────────────────────────────────────────────────────── */}
       <header className={s.hero}>

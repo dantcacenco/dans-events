@@ -1,58 +1,50 @@
 import Image from "next/image";
 import Link from "next/link";
-import MobileNav from "./mobile-nav";
+import HeaderStart from "./header-start";
+import LangToggle from "./lang-toggle";
 import FloatingDateButton from "./floating-date-button";
-import { ABOUT_LINKS, CITIES, NAV_LINKS, SERVICE_LINKS, cityLabel } from "@/lib/site";
+import { ABOUT_LINKS, CITIES, MENU, SERVICE_LINKS, cityLabel } from "@/lib/site";
+import type { Lang } from "@/lib/lang";
 
-// Shared nav and footer for the standalone, hub, guide, venue and city pages.
+// Shared header and footer. SiteNav is the only header on the public site, so the menu can't drift.
 // The footer doubles as an HTML sitemap: every hub, service and city page is one click away.
 
-export function SiteNav({ current, ctaHref = "/#check-date" }: { current: string; ctaHref?: string }) {
-  const mobileLinks: [string, string][] = [["/", "Home"], ...NAV_LINKS, ["/2027", "2027 Package"], [ctaHref, "Check Your Date"]];
+const TONES = {
+  black: { bar: "bg-black border-b border-white/[0.06]", button: "bg-red text-white hover:bg-red-dark" },
+  red: { bar: "bg-red", button: "bg-white text-red hover:bg-black hover:text-white" },
+  night: { bar: "bg-[#0c0b0d]/92 backdrop-blur-md border-b border-white/[0.07]", button: "bg-red text-white hover:bg-red-dark" },
+};
+
+export function SiteNav({ current = "", lang = "en", tone = "black", ctaHref }: { current?: string; lang?: Lang; tone?: keyof typeof TONES; ctaHref?: string }) {
+  const { links, date } = MENU[lang];
+  const cta = ctaHref ?? date.href;
+  const t = TONES[tone];
+  const button = `whitespace-nowrap text-[11px] font-bold uppercase tracking-[1.5px] px-4 py-2.5 transition-colors ${t.button}`;
   return (
     <>
-      <nav className="fixed top-0 left-0 w-full z-[1000] bg-black px-6 h-16 flex items-center justify-between border-b border-white/[0.06]">
-        <Link href="/" className="block min-w-0">
-          <Image
-            src="/logos/logo-white-transparent.png"
-            alt="Dan's Events"
-            width={200}
-            height={23}
-            className="h-7 w-auto max-w-full object-contain object-left"
-            priority
-          />
-        </Link>
-        <ul className="hidden lg:flex items-center gap-7 list-none">
-          {NAV_LINKS.filter(([href]) => href !== current).map(([href, label]) => (
-            <li key={href}>
-              <Link
-                href={href}
-                className="text-[11px] font-medium uppercase tracking-[2px] text-white/60 hover:text-white transition-colors"
-              >
-                {label}
-              </Link>
-            </li>
-          ))}
-          <li>
-            <Link
-              href={ctaHref}
-              className="text-[11px] font-semibold uppercase tracking-[2px] text-white bg-red px-4 py-2 hover:bg-red-dark transition-colors"
-            >
-              Check My Date
-            </Link>
-          </li>
-        </ul>
-        <div className="lg:hidden flex items-center gap-3">
-          <Link
-            href={ctaHref}
-            className="hidden md:inline-block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[1.5px] text-white bg-red px-3 py-2"
-          >
-            Check My Date
+      <nav className={`fixed top-0 left-0 w-full z-[1000] px-4 sm:px-6 h-16 flex items-center justify-between gap-3 ${t.bar}`}>
+        <HeaderStart home={lang === "ru" ? "/ru" : "/"} links={[...links, [cta, date.label]]} ru={lang === "ru"} />
+        <div className="flex items-center gap-3 xl:gap-7">
+          <ul className="hidden lg:flex items-center gap-4 xl:gap-8 list-none whitespace-nowrap">
+            {links.map(([href, label]) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={href === current ? "page" : undefined}
+                  className={`text-[11px] font-semibold uppercase tracking-[1px] xl:tracking-[2px] hover:text-white transition-colors ${href === current ? "text-white underline underline-offset-[8px] decoration-2" : "text-white/80"}`}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href={cta} className={`hidden md:inline-block ${button}`}>
+            {date.label}
           </Link>
-          <MobileNav links={mobileLinks} breakpoint="lg" />
+          <LangToggle />
         </div>
       </nav>
-      <FloatingDateButton href={ctaHref} />
+      <FloatingDateButton href={cta} label={date.label} />
     </>
   );
 }

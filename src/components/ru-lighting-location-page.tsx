@@ -1,4 +1,4 @@
-import FloatingDateButton from "@/components/floating-date-button";
+import { SiteNav } from "@/components/site-chrome";
 import Image from "next/image";
 import Link from "next/link";
 import VenueName from "@/components/seo/venue-name";
@@ -12,19 +12,7 @@ export default function RuLightingLocationPage({ data }: { data: LightingLocatio
     <div style={{ background: "#0C0B0D", color: "#fff", fontFamily: "inherit", WebkitFontSmoothing: "antialiased" }}>
 
       {/* NAV */}
-      <nav className="fixed top-0 left-0 w-full z-[1000] px-6 h-16 flex items-center justify-between" style={{ background: "rgba(12,11,13,0.92)", borderBottom: "1px solid rgba(255,255,255,0.07)", backdropFilter: "blur(12px)" }}>
-        <Link href="/lighting" className="flex items-center gap-0 text-white no-underline">
-          <span className="text-[11px] font-bold uppercase tracking-[0.35em] text-white/50">Dan&apos;s Events</span>
-          <span className="mx-2.5 text-[11px] font-light" style={{ color: "#BC3021" }}>/</span>
-          <span className="text-[11px] font-bold uppercase tracking-[0.32em] text-white">Освещение</span>
-        </Link>
-        <div className="hidden md:flex gap-8 items-center">
-          <Link href="/lighting#collections" className="text-[11px] font-medium uppercase tracking-[0.24em] text-white/45 hover:text-white transition-colors no-underline">Коллекции</Link>
-          <Link href="/lighting#process" className="text-[11px] font-medium uppercase tracking-[0.24em] text-white/45 hover:text-white transition-colors no-underline">Процесс</Link>
-          <Link href="/lighting#inquire" className="text-[11px] font-medium uppercase tracking-[0.24em] no-underline" style={{ color: "#BC3021" }}>Запрос</Link>
-        </div>
-      </nav>
-      <FloatingDateButton href="/#check-date" label="Проверить дату" />
+      <SiteNav lang="ru" tone="night" />
 
       {/* HERO */}
       <section className="relative min-h-[80vh] flex flex-col justify-center items-center text-center px-6 pt-28 pb-20 overflow-hidden">
@@ -51,7 +39,7 @@ export default function RuLightingLocationPage({ data }: { data: LightingLocatio
           </p>
           <div className="mt-12">
             <Link
-              href="/lighting#inquire"
+              href="/ru/lighting#inquire"
               className="inline-block text-white text-[12px] font-bold uppercase tracking-[0.3em] px-10 py-5 no-underline border border-[rgba(188,48,33,0.5)] hover:border-[#BC3021] transition-colors"
             >
               Начать разговор
@@ -165,7 +153,7 @@ export default function RuLightingLocationPage({ data }: { data: LightingLocatio
               Расскажите нам вашу дату, площадку и настроение, которое вы хотите создать. Мы расскажем, что возможно.
             </p>
             <Link
-              href="/lighting#inquire"
+              href="/ru/lighting#inquire"
               className="inline-block text-white text-[12px] font-bold uppercase tracking-[0.3em] px-12 py-5 no-underline"
               style={{ border: "1px solid rgba(188,48,33,0.5)" }}
             >
@@ -197,7 +185,7 @@ export default function RuLightingLocationPage({ data }: { data: LightingLocatio
                 <div className="text-xl font-black uppercase text-white tracking-[-0.02em] mb-1">{col.name}</div>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.28em] mb-4" style={{ color: "#BC3021" }}>{col.price}</div>
                 <p className="text-sm font-light leading-[1.75] mb-6" style={{ color: "rgba(255,255,255,0.45)" }}>{col.desc}</p>
-                <Link href="/lighting#collections" className="mt-auto text-[11px] font-semibold uppercase tracking-[0.24em] no-underline" style={{ color: "rgba(255,255,255,0.35)" }}>
+                <Link href="/ru/lighting#collections" className="mt-auto text-[11px] font-semibold uppercase tracking-[0.24em] no-underline" style={{ color: "rgba(255,255,255,0.35)" }}>
                   Подробнее &rarr;
                 </Link>
               </div>
@@ -239,13 +227,13 @@ export default function RuLightingLocationPage({ data }: { data: LightingLocatio
 
       {/* FOOTER */}
       <footer className="py-16 px-6 text-center" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-        <Link href="/lighting" className="inline-block mb-4 text-[11px] font-bold uppercase tracking-[0.4em] text-white no-underline">
+        <Link href="/ru/lighting" className="inline-block mb-4 text-[11px] font-bold uppercase tracking-[0.4em] text-white no-underline">
           Dan&apos;s Events / Освещение
         </Link>
         <div className="text-[11px] font-normal uppercase tracking-[0.5em] text-white/30 mb-6">
           Атмосферное свадебное освещение &middot; {data.city}, {data.stateAbbr} &amp; окрестности
         </div>
-        <Link href="/" className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/25 no-underline hover:text-white/50 transition-colors">
+        <Link href="/ru" className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/25 no-underline hover:text-white/50 transition-colors">
           &larr; На главную Dan&apos;s Events
         </Link>
         <div className="mt-8 text-[10px] text-white/15 tracking-[0.2em] uppercase">

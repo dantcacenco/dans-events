@@ -1,5 +1,5 @@
+import { SiteNav } from "@/components/site-chrome";
 import type { Metadata } from "next";
-import FloatingDateButton from "@/components/floating-date-button";
 import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/scroll-reveal";
@@ -22,15 +22,7 @@ export default function TheRuHostPage() {
   return (
     <>
       {/* NAV */}
-      <nav className="fixed top-0 left-0 w-full z-[1000] bg-black border-b border-white/[0.08] px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="block min-w-0">
-          <Image src="/logos/logo-white-transparent.png" alt="Dan's Events" width={200} height={23} className="h-7 w-auto max-w-full object-contain object-left" priority />
-        </Link>
-        <Link href="/#check-date" className="hidden md:block text-[11px] font-bold uppercase tracking-[3px] text-red hover:text-white transition-colors">
-          Проверить дату
-        </Link>
-      </nav>
-      <FloatingDateButton href="/#check-date" label="Проверить дату" />
+      <SiteNav lang="ru" current="/ru/the-host" />
 
       {/* HERO */}
       <section className="min-h-screen bg-red flex flex-col justify-center px-6 pt-24 pb-20 relative overflow-hidden">
@@ -138,6 +130,39 @@ export default function TheRuHostPage() {
         </ScrollReveal>
       </section>
 
+      {/* THE MOMENT BEFORE THE TOAST */}
+      <section className="bg-black py-[clamp(64px,9vw,120px)] px-6">
+        <ScrollReveal className="text-center max-w-[700px] mx-auto mb-12">
+          <h2 className="text-[clamp(28px,5vw,56px)] font-black uppercase text-white mb-6 leading-[1.1]">
+            Момент перед <em className="not-italic text-red">тостом</em>
+          </h2>
+          <p className="text-[clamp(15px,1.6vw,18px)] font-light text-white/55 leading-[1.7]">
+            Ваша подруга-свидетельница волнуется. Она вот-вот произнесёт самую важную речь в своей жизни. Что скажет ваш ведущий?
+          </p>
+        </ScrollReveal>
+        <div className="grid grid-cols-1 md:grid-cols-2 max-w-[1100px] mx-auto">
+          <ScrollReveal className="p-[clamp(28px,5vw,60px)] bg-white/[0.03] border border-white/[0.06]">
+            <span className="text-[10px] font-bold uppercase tracking-[4px] text-white/35 block mb-6">Обычный ведущий</span>
+            <p className="text-[clamp(16px,2vw,22px)] leading-[1.65] italic font-light text-white/45">
+              &ldquo;Ладно, следующей у нас речь свидетельницы. Сара, выходи!&rdquo;
+            </p>
+            <p className="mt-6 text-xs font-medium uppercase tracking-[2px] text-white/30">
+              Сара выходит с дрожащими руками. Зал продолжает переговариваться.
+            </p>
+          </ScrollReveal>
+          <ScrollReveal className="p-[clamp(28px,5vw,60px)] bg-red">
+            <span className="text-[10px] font-bold uppercase tracking-[4px] text-white/70 block mb-6">Dan&apos;s Events</span>
+            <p className="text-[clamp(16px,2vw,22px)] leading-[1.65] italic font-normal text-white">
+              &ldquo;Мне нужно ваше полное внимание, потому что сейчас произойдёт что-то особенное. Если вы знакомы с Сарой, вы знаете: она из тех людей, которые бросают всё, когда ты звонишь. Тех, рядом с кем каждый чувствует себя нужным. Эшли выбрала Сару своей свидетельницей не случайно — и вы сейчас сами всё поймёте. Встретим её так, чтобы она знала: весь этот зал на её стороне.&rdquo;
+            </p>
+            <p className="mt-6 text-xs font-medium uppercase tracking-[2px] text-white/80">
+              <span className="inline-block w-2 h-2 bg-white mr-2 align-middle" />
+              Стоячие овации ещё до первого слова Сары. Она произносит речь всей своей жизни.
+            </p>
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* QUOTE */}
       <section className="bg-red py-[clamp(80px,12vw,160px)] px-6 text-center">
         <ScrollReveal>
@@ -158,7 +183,7 @@ export default function TheRuHostPage() {
           <p className="text-[clamp(15px,1.6vw,20px)] font-light text-white/55 max-w-[44ch] mx-auto mb-12 leading-relaxed">
             Расскажите мне, кто будет в зале — и я расскажу, как сделать так, чтобы каждый из них почувствовал: они были созданы быть здесь вместе.
           </p>
-          <Link href="/#check-date" className="inline-block bg-red text-white text-[13px] font-bold uppercase tracking-[4px] px-12 py-5 hover:bg-white hover:text-black transition-colors">
+          <Link href="/ru#check-date" className="inline-block bg-red text-white text-[13px] font-bold uppercase tracking-[4px] px-12 py-5 hover:bg-white hover:text-black transition-colors">
             Проверить дату
           </Link>
         </ScrollReveal>
@@ -166,7 +191,7 @@ export default function TheRuHostPage() {
 
       {/* FOOTER */}
       <footer className="bg-black py-16 px-6 text-center border-t border-white/[0.06]">
-        <Link href="/" className="inline-block mb-4">
+        <Link href="/ru" className="inline-block mb-4">
           <Image src="/logos/logo-white-transparent.png" alt="Dan's Events" width={200} height={23} className="h-8 w-auto mx-auto object-contain" />
         </Link>
         <div className="text-[11px] uppercase tracking-[6px] text-white/30 mb-4">Свадебный DJ и Ведущий — Asheville, NC</div>
