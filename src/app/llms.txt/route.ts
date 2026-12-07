@@ -20,7 +20,7 @@ export function GET() {
     `- Based in: ${FACTS.base}`,
     `- Languages: ${FACTS.languages.join(" and ")}`,
     "- Services: wedding MC and host, DJ and ceremony sound, lighting (uplighting, stage and dance floor), low fog, cold spark machines",
-    `- Prices (public): hosting and MC ${price("/mc")}; DJ and ceremony sound ${price("/dj")}; lighting from ${price("/lighting")} (a full lighting package is closer to $3,000); ${BUNDLE.name} ${usd(BUNDLE.price)} for the first ${BUNDLE.spots} couples with 2027 weddings`,
+    `- Prices (public): hosting and MC ${price("/mc")}; sound package ${price("/dj")}; lighting from ${price("/lighting")} (a full lighting package is closer to $3,000); ${BUNDLE.name} ${usd(BUNDLE.price)} for the first ${BUNDLE.spots} couples with 2027 weddings`,
     `- Google rating: ${REVIEW_RATING} from ${REVIEW_COUNT} reviews as of ${REVIEWS_AS_OF} (${FACTS.googleProfileUrl})`,
     `- 2026 season: ${FACTS.season2026Events} weddings and events, ${FACTS.season2026Range}, in ${FACTS.season2026States}`,
     `- Areas served: ${CITIES.map(cityLabel).join("; ")}`,

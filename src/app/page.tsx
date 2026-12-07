@@ -1,3 +1,4 @@
+import FloatingDateButton from "@/components/floating-date-button";
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/contact-form";
@@ -18,13 +19,13 @@ export default function Home() {
     <>
       {/* NAV */}
       <nav className="fixed top-0 left-0 w-full z-[1000] bg-red px-6 h-16 flex items-center justify-between">
-        <a href="#" className="block">
+        <a href="#" className="block min-w-0">
           <Image
             src="/logos/logo-white-transparent.png"
             alt="Dan's Events"
             width={200}
             height={23}
-            className="h-7 w-auto"
+            className="h-7 w-auto max-w-full object-contain object-left"
             priority
           />
         </a>
@@ -52,6 +53,7 @@ export default function Home() {
         </ul>
         <MobileNav breakpoint="lg" />
       </nav>
+      <FloatingDateButton href="#check-date" />
 
       {/* HERO — drop hero.jpg into public/photos/ to activate photo background */}
       <section className="min-h-svh flex flex-col justify-center items-center text-center px-6 pt-20 pb-15 relative overflow-hidden bg-[#3B3536]">
@@ -248,7 +250,7 @@ export default function Home() {
               The 2027 Full <em className="not-italic text-red">Experience</em>
             </h2>
             <p className="text-[clamp(15px,1.6vw,19px)] font-light text-black/70 leading-[1.8] max-w-[560px]">
-              Hosting, DJ with ceremony sound, stage lighting, spotlights and low fog, all from one team for one price.
+              Hosting, sound package, stage lighting, spotlights and low fog, all from one team for one price.
             </p>
           </div>
           <div className="md:text-right">

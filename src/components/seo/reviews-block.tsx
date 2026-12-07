@@ -30,7 +30,7 @@ export function RatingLine({ dark = false }: { dark?: boolean }) {
   );
 }
 
-export function ReviewCard({ r, dark = false }: { r: GoogleReview; dark?: boolean }) {
+export function ReviewCard({ r, dark = false, showWhen = true }: { r: GoogleReview; dark?: boolean; showWhen?: boolean }) {
   const text = dark ? "text-white/80" : "text-black/75";
   const meta = dark ? "text-white/40" : "text-black/40";
   return (
@@ -48,7 +48,7 @@ export function ReviewCard({ r, dark = false }: { r: GoogleReview; dark?: boolea
         </div>
       )}
       <figcaption className={`mt-6 text-[11px] font-semibold uppercase tracking-[2px] ${meta}`}>
-        {r.name} <span className="text-red">/</span> Google, {r.when}
+        {r.name} <span className="text-red">/</span> Google{showWhen && `, ${r.when}`}
       </figcaption>
     </figure>
   );

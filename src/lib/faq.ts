@@ -13,7 +13,7 @@ export const MAIN_FAQ: QA[] = [
   },
   {
     q: "How much does a wedding host or DJ cost with Dan's Events?",
-    a: `Hosting and MC is ${price("/mc")}. DJ and ceremony sound is ${price("/dj")}. Lighting starts at ${price("/lighting")}, and a full lighting package is closer to $3,000. The 2027 Full Experience (hosting, DJ with ceremony sound, two wash lights, two spotlights and low fog) is ${usd(BUNDLE.price)} for the first ${BUNDLE.spots} couples with 2027 weddings.`,
+    a: `Hosting and MC is ${price("/mc")}. The sound package is ${price("/dj")}. Lighting starts at ${price("/lighting")}, and a full lighting package is closer to $3,000. The 2027 Full Experience (hosting, sound package, two wash lights, two spotlights and low fog) is ${usd(BUNDLE.price)} for the first ${BUNDLE.spots} couples with 2027 weddings.`,
   },
   {
     q: "How far in advance should we book?",
@@ -45,7 +45,7 @@ export const MAIN_FAQ: QA[] = [
 export const HOME_FAQ: QA[] = [
   {
     q: "What does it cost?",
-    a: `Hosting ${price("/mc")}, DJ and ceremony sound ${price("/dj")}, lighting from ${price("/lighting")}. The 2027 package with all three plus low fog is ${usd(BUNDLE.price)}.`,
+    a: `Hosting ${price("/mc")}, sound package ${price("/dj")}, lighting from ${price("/lighting")}. The 2027 package with all three plus low fog is ${usd(BUNDLE.price)}.`,
   },
   {
     q: "How early should we reach out?",

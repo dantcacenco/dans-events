@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FloatingDateButton from "@/components/floating-date-button";
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/contact-form";
@@ -16,13 +17,13 @@ export default function RuHome() {
     <>
       {/* NAV */}
       <nav className="fixed top-0 left-0 w-full z-[1000] bg-red px-6 h-16 flex items-center justify-between">
-        <a href="#" className="block">
+        <a href="#" className="block min-w-0">
           <Image
             src="/logos/logo-white-transparent.png"
             alt="Dan's Events"
             width={200}
             height={23}
-            className="h-7 w-auto"
+            className="h-7 w-auto max-w-full object-contain object-left"
             priority
           />
         </a>
@@ -45,6 +46,7 @@ export default function RuHome() {
         </ul>
         <MobileNav />
       </nav>
+      <FloatingDateButton href="#check-date" label="Проверить дату" />
 
       {/* HERO — drop hero.jpg into public/photos/ to activate photo background */}
       <section className="min-h-svh flex flex-col justify-center items-center text-center px-6 pt-20 pb-15 relative overflow-hidden bg-[#3B3536]">

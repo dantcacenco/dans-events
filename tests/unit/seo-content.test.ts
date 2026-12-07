@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { FIVE_STAR_COUNT, GOOGLE_REVIEWS, REVIEW_COUNT, REVIEW_RATING, FEATURED_REVIEWS } from "@/lib/reviews";
+import { FIVE_STAR_COUNT, GOOGLE_REVIEWS, REVIEW_COUNT, REVIEW_RATING, FEATURED_REVIEWS, HOSTING_REVIEWS } from "@/lib/reviews";
 import { LIGHTING_PAGE_REVIEW } from "@/lib/review-quotes";
 import { VENUES, venueForName } from "@/lib/venues";
 import { CITIES } from "@/lib/site";
@@ -18,6 +18,14 @@ describe("reviews", () => {
   it("featured reviews are real, written reviews", () => {
     expect(FEATURED_REVIEWS.length).toBeGreaterThanOrEqual(8);
     for (const r of FEATURED_REVIEWS) expect(r.text.length).toBeGreaterThan(40);
+  });
+
+  it("the pricing page shows three written five-star hosting reviews", () => {
+    expect(HOSTING_REVIEWS).toHaveLength(3);
+    for (const r of HOSTING_REVIEWS) {
+      expect(r.stars).toBe(5);
+      expect(r.text).toMatch(/\bhost/i);
+    }
   });
 
   it("the lighting page quote is copied verbatim from the review list", () => {

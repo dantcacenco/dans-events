@@ -31,7 +31,7 @@ export default async function Image() {
             <span style={{ fontSize: 34, fontWeight: 600, color: "rgba(255,255,255,0.55)", textDecoration: "line-through", textDecorationColor: "#BC3021" }}>{usd(BUNDLE.separately)}</span>
             <span style={{ fontSize: 56, fontWeight: 900, color: "white" }}>{usd(BUNDLE.price)}</span>
             <span style={{ fontSize: 22, fontWeight: 400, color: "rgba(255,255,255,0.75)", letterSpacing: "2px" }}>
-              Hosting · DJ &amp; ceremony sound · Lights &amp; fog
+              Hosting · Sound package · Lights &amp; fog
             </span>
           </div>
         </div>

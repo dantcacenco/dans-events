@@ -46,7 +46,7 @@ const FAQ = [
   },
   {
     q: "What is included in the 2027 package?",
-    a: "The 2027 Full Experience includes hosting in English and Russian, the DJ with ceremony sound, two wash lights, two spotlights with beams over the dance floor, and low fog for your first dance, for $3,900.",
+    a: "The 2027 Full Experience includes hosting in English and Russian, the sound package, two wash lights, two spotlights with beams over the dance floor, and low fog for your first dance, for $3,900.",
   },
 ];
 

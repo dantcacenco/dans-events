@@ -19,7 +19,7 @@ export const SERVICE_PRICES: ServicePrice[] = [
     desc: "Your host for the whole night, in English and Russian. I run the introductions, toasts, games and the flow of the evening, from the grand entrance to the send-off.",
   },
   {
-    name: "DJ & Ceremony Sound",
+    name: "Sound Package",
     price: 1500,
     href: "/dj",
     linkLabel: "More about the DJ",
@@ -39,7 +39,7 @@ export const SERVICE_PRICES: ServicePrice[] = [
 export const BUNDLE = {
   name: "The 2027 Full Experience",
   price: 3900,
-  // What the same scope costs booked one by one: hosting + DJ & ceremony sound + lighting package.
+  // What the same scope costs booked one by one: hosting + sound package + lighting package.
   separately: 2000 + 1500 + 1500,
   spots: 10,
   path: "/2027",

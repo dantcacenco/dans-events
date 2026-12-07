@@ -1,3 +1,4 @@
+import FloatingDateButton from "@/components/floating-date-button";
 import Image from "next/image";
 import Link from "next/link";
 import VenueName from "@/components/seo/venue-name";
@@ -23,6 +24,7 @@ export default function RuLightingLocationPage({ data }: { data: LightingLocatio
           <Link href="/lighting#inquire" className="text-[11px] font-medium uppercase tracking-[0.24em] no-underline" style={{ color: "#BC3021" }}>Запрос</Link>
         </div>
       </nav>
+      <FloatingDateButton href="/#check-date" label="Проверить дату" />
 
       {/* HERO */}
       <section className="relative min-h-[80vh] flex flex-col justify-center items-center text-center px-6 pt-28 pb-20 overflow-hidden">

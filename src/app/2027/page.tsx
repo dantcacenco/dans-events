@@ -9,7 +9,7 @@ import { BUNDLE, SERVICE_PRICES, usd } from "@/lib/pricing";
 const PAGE_URL = "https://dans-events.com/2027";
 const TITLE = "2027 Wedding Package: Host, DJ & Lighting | Dan's Events";
 const SAVINGS = BUNDLE.separately - BUNDLE.price;
-const DESCRIPTION = `Hosting (English and Russian), DJ with ceremony sound, two wash lights, two spotlights and low fog from one team for ${usd(BUNDLE.price)} instead of ${usd(BUNDLE.separately)} booked separately. For our first ${BUNDLE.spots} couples with 2027 weddings. Asheville, NC and beyond.`;
+const DESCRIPTION = `Hosting (English and Russian), sound package, two wash lights, two spotlights and low fog from one team for ${usd(BUNDLE.price)} instead of ${usd(BUNDLE.separately)} booked separately. For our first ${BUNDLE.spots} couples with 2027 weddings. Asheville, NC and beyond.`;
 const SHORT_DESCRIPTION = `Hosting, music and lights from one team: ${usd(BUNDLE.price)} instead of ${usd(BUNDLE.separately)}. For our first ${BUNDLE.spots} couples of 2027.`;
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ const SERVICES = [
     photo: { src: "/photos/2027/hosting-mic.jpg", width: 1080, height: 1351, alt: "Wedding host speaking into a microphone under string lights and stage beams" },
   },
   {
-    title: "DJ & Ceremony Sound",
+    title: "Sound Package",
     service: DJ,
     body: "Sound for your ceremony and processional, so every guest hears the vows. Then a set built around your crowd and mixed live, from the first dance to the last song.",
     photo: { src: "/photos/2027/dance-floor.jpg", width: 914, height: 1218, alt: "Wedding guests dancing on a crowded dance floor under a starburst of light" },

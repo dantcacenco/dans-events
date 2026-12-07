@@ -86,7 +86,7 @@ const jsonLd = {
             "@type": "Offer",
             price: String(servicePrice("/dj").price),
             priceCurrency: "USD",
-            itemOffered: { "@type": "Service", name: "Wedding DJ & ceremony sound", url: `${BASE_URL}/dj` },
+            itemOffered: { "@type": "Service", name: "Sound package", url: `${BASE_URL}/dj` },
           },
           {
             "@type": "Offer",

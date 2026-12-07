@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import MobileNav from "./mobile-nav";
+import FloatingDateButton from "./floating-date-button";
 import { ABOUT_LINKS, CITIES, NAV_LINKS, SERVICE_LINKS, cityLabel } from "@/lib/site";
 
 // Shared nav and footer for the standalone, hub, guide, venue and city pages.
@@ -9,47 +10,50 @@ import { ABOUT_LINKS, CITIES, NAV_LINKS, SERVICE_LINKS, cityLabel } from "@/lib/
 export function SiteNav({ current, ctaHref = "/#check-date" }: { current: string; ctaHref?: string }) {
   const mobileLinks: [string, string][] = [["/", "Home"], ...NAV_LINKS, ["/2027", "2027 Package"], [ctaHref, "Check Your Date"]];
   return (
-    <nav className="fixed top-0 left-0 w-full z-[1000] bg-black px-6 h-16 flex items-center justify-between border-b border-white/[0.06]">
-      <Link href="/" className="block">
-        <Image
-          src="/logos/logo-white-transparent.png"
-          alt="Dan's Events"
-          width={200}
-          height={23}
-          className="h-7 w-auto"
-          priority
-        />
-      </Link>
-      <ul className="hidden lg:flex items-center gap-7 list-none">
-        {NAV_LINKS.filter(([href]) => href !== current).map(([href, label]) => (
-          <li key={href}>
+    <>
+      <nav className="fixed top-0 left-0 w-full z-[1000] bg-black px-6 h-16 flex items-center justify-between border-b border-white/[0.06]">
+        <Link href="/" className="block min-w-0">
+          <Image
+            src="/logos/logo-white-transparent.png"
+            alt="Dan's Events"
+            width={200}
+            height={23}
+            className="h-7 w-auto max-w-full object-contain object-left"
+            priority
+          />
+        </Link>
+        <ul className="hidden lg:flex items-center gap-7 list-none">
+          {NAV_LINKS.filter(([href]) => href !== current).map(([href, label]) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="text-[11px] font-medium uppercase tracking-[2px] text-white/60 hover:text-white transition-colors"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+          <li>
             <Link
-              href={href}
-              className="text-[11px] font-medium uppercase tracking-[2px] text-white/60 hover:text-white transition-colors"
+              href={ctaHref}
+              className="text-[11px] font-semibold uppercase tracking-[2px] text-white bg-red px-4 py-2 hover:bg-red-dark transition-colors"
             >
-              {label}
+              Check My Date
             </Link>
           </li>
-        ))}
-        <li>
+        </ul>
+        <div className="lg:hidden flex items-center gap-3">
           <Link
             href={ctaHref}
-            className="text-[11px] font-semibold uppercase tracking-[2px] text-white bg-red px-4 py-2 hover:bg-red-dark transition-colors"
+            className="hidden md:inline-block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[1.5px] text-white bg-red px-3 py-2"
           >
             Check My Date
           </Link>
-        </li>
-      </ul>
-      <div className="lg:hidden flex items-center gap-3">
-        <Link
-          href={ctaHref}
-          className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[1.5px] text-white bg-red px-3 py-2"
-        >
-          Check My Date
-        </Link>
-        <MobileNav links={mobileLinks} breakpoint="lg" />
-      </div>
-    </nav>
+          <MobileNav links={mobileLinks} breakpoint="lg" />
+        </div>
+      </nav>
+      <FloatingDateButton href={ctaHref} />
+    </>
   );
 }
 
@@ -82,7 +86,7 @@ export function SiteFooter() {
               alt="Dan's Events"
               width={200}
               height={23}
-              className="h-8 w-auto mx-auto opacity-80"
+              className="h-8 w-auto mx-auto object-contain opacity-80"
             />
           </Link>
           <div className="text-[11px] font-normal uppercase tracking-[6px] text-white/30">

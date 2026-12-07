@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/contact-form";
 import ScrollReveal from "@/components/scroll-reveal";
+import { ReviewCard } from "@/components/seo/reviews-block";
+import Showreel from "@/components/showreel";
 import { SiteNav, SiteFooter } from "@/components/site-chrome";
 import { BUNDLE, SERVICE_PRICES, usd } from "@/lib/pricing";
+import { HOSTING_REVIEWS, REVIEW_COUNT, REVIEW_RATING } from "@/lib/reviews";
 
 const PAGE_URL = "https://dans-events.com/pricing";
 const DESCRIPTION =
-  "Wedding hosting and MC (English and Russian) $2,000. DJ with ceremony sound $1,500. Lighting from $1,500. Clear prices from Dan's Events in Asheville, NC.";
+  "Wedding hosting and MC (English and Russian) $2,000. Sound package $1,500. Lighting from $1,500. Clear prices from Dan's Events in Asheville, NC.";
 
 export const metadata: Metadata = {
   title: "Pricing: Wedding MC, DJ & Lighting | Dan's Events",
@@ -15,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "Pricing — Dan's Events",
-    description: "Hosting & MC $2,000. DJ & ceremony sound $1,500. Lighting from $1,500.",
+    description: "Hosting & MC $2,000. Sound package $1,500. Lighting from $1,500.",
     url: PAGE_URL,
     siteName: "Dan's Events",
     type: "website",
@@ -59,21 +62,39 @@ export default function PricingPage() {
       <SiteNav current="/pricing" ctaHref="#check-date" />
 
       <main>
-        {/* HEADER */}
-        <section className="bg-black pt-[clamp(140px,16vw,200px)] pb-[clamp(56px,8vw,96px)] px-6 text-center">
-          <p className="hero-location text-[11px] font-semibold uppercase tracking-[3px] sm:tracking-[6px] text-white/60 mb-8">
-            Dan&apos;s Events — Asheville, NC
-          </p>
-          <h1 className="hero-headline text-[clamp(48px,11vw,130px)] font-black leading-[0.9] text-white uppercase tracking-[-2px]">
+        {/* HERO: the showreel */}
+        <section className="bg-black pt-16">
+          <figure>
+            <Showreel src="/video/showreel.mp4" poster="/video/showreel-poster.jpg" />
+            <figcaption className="mt-2 px-4 text-right text-[9px] font-semibold uppercase tracking-[2px] text-white/35">
+              Video: Avramchuk Photography
+            </figcaption>
+          </figure>
+        </section>
+
+        {/* TITLE */}
+        <section className="bg-black pt-[clamp(20px,3vw,40px)] pb-[clamp(40px,5vw,64px)] px-6 text-center">
+          <h1 className="hero-headline text-[clamp(28px,3.5vw,44px)] font-black leading-none text-white uppercase tracking-[2px]">
             Pricing
           </h1>
-          <p className="text-[clamp(16px,1.8vw,21px)] font-light text-white/75 max-w-[560px] mx-auto leading-[1.7] mt-8">
+          <a href="#reviews" className="group inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2 mt-5">
+            <span className="relative inline-block text-[16px] leading-none tracking-[2px] text-white/25" aria-hidden="true">
+              ★★★★★
+              <span className="absolute left-0 top-0 overflow-hidden whitespace-nowrap text-red" style={{ width: `${(Number(REVIEW_RATING) / 5) * 100}%` }}>
+                ★★★★★
+              </span>
+            </span>
+            <span className="text-[11px] font-semibold uppercase tracking-[2px] text-white/70 group-hover:text-white transition-colors">
+              {REVIEW_RATING} from {REVIEW_COUNT} Google reviews
+            </span>
+          </a>
+          <p className="hidden md:block text-[13px] font-light text-white/60 max-w-[440px] mx-auto leading-[1.7] mt-4">
             Every service is available on its own, with the price listed, so you can compare and choose what fits your day.
           </p>
         </section>
 
         {/* SERVICES */}
-        <section className="bg-black pb-[clamp(80px,12vw,160px)] px-6">
+        <section className="bg-black pb-[clamp(48px,6vw,80px)] px-6">
           <ul className="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.08] border border-white/[0.08] list-none">
             {SERVICE_PRICES.map((s, i) => (
               <li key={s.name} className="bg-black p-[clamp(32px,4vw,52px)] flex flex-col">
@@ -98,6 +119,23 @@ export default function PricingPage() {
           </ul>
         </section>
 
+        {/* PROOF: hosting reviews, right under the prices */}
+        <section className="bg-black pb-[clamp(80px,12vw,160px)] px-6">
+          <div className="max-w-[1100px] mx-auto">
+            <h2 className="sr-only">Google reviews</h2>
+            <div id="reviews" className="grid grid-cols-1 md:grid-cols-3 gap-4 scroll-mt-24">
+              {HOSTING_REVIEWS.map((r) => (
+                <ReviewCard key={r.name} r={r} dark showWhen={false} />
+              ))}
+            </div>
+            <p className="text-center mt-10">
+              <Link href="/reviews" className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[3px] text-white hover:text-red transition-colors">
+                Read all {REVIEW_COUNT} reviews <span className="text-red" aria-hidden="true">→</span>
+              </Link>
+            </p>
+          </div>
+        </section>
+
         {/* 2027 PACKAGE */}
         <section className="bg-white py-[clamp(80px,12vw,160px)] px-6">
           <ScrollReveal className="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-[clamp(40px,6vw,96px)] items-center">
@@ -107,7 +145,7 @@ export default function PricingPage() {
                 The 2027 Full <em className="not-italic text-red">Experience</em>
               </h2>
               <p className="text-[clamp(15px,1.6vw,19px)] font-light text-black/70 leading-[1.8] mb-5">
-                Hosting, DJ with ceremony sound, two wash lights, two spotlights and low fog, all from one team for one price.
+                Hosting, sound package, two wash lights, two spotlights and low fog, all from one team for one price.
               </p>
               <p className="text-[clamp(15px,1.6vw,19px)] font-light text-black/70 leading-[1.8]">
                 For our first {BUNDLE.spots}{" "}couples of 2027, as a thank-you for every couple we&apos;ve served.

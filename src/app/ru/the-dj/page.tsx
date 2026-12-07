@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FloatingDateButton from "@/components/floating-date-button";
 import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "@/components/scroll-reveal";
@@ -22,13 +23,14 @@ export default function TheRuDJPage() {
     <>
       {/* NAV */}
       <nav className="fixed top-0 left-0 w-full z-[1000] bg-black border-b border-white/[0.08] px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="block">
-          <Image src="/logos/logo-white-transparent.png" alt="Dan's Events" width={200} height={23} className="h-7 w-auto" priority />
+        <Link href="/" className="block min-w-0">
+          <Image src="/logos/logo-white-transparent.png" alt="Dan's Events" width={200} height={23} className="h-7 w-auto max-w-full object-contain object-left" priority />
         </Link>
-        <Link href="/#check-date" className="text-[11px] font-bold uppercase tracking-[3px] text-red hover:text-white transition-colors">
+        <Link href="/#check-date" className="hidden md:block text-[11px] font-bold uppercase tracking-[3px] text-red hover:text-white transition-colors">
           Проверить дату
         </Link>
       </nav>
+      <FloatingDateButton href="/#check-date" label="Проверить дату" />
 
       {/* HERO */}
       <section className="min-h-screen bg-black flex flex-col justify-center px-6 pt-24 pb-20 relative overflow-hidden">
@@ -206,7 +208,7 @@ export default function TheRuDJPage() {
       {/* FOOTER */}
       <footer className="bg-black py-16 px-6 text-center border-t border-white/[0.06]">
         <Link href="/" className="inline-block mb-4">
-          <Image src="/logos/logo-white-transparent.png" alt="Dan's Events" width={200} height={23} className="h-8 w-auto mx-auto" />
+          <Image src="/logos/logo-white-transparent.png" alt="Dan's Events" width={200} height={23} className="h-8 w-auto mx-auto object-contain" />
         </Link>
         <div className="text-[11px] uppercase tracking-[6px] text-white/30 mb-4">Wedding DJ &amp; MC — Asheville, NC</div>
         <div className="text-[10px] text-white/15 tracking-[2px] uppercase">&copy; 2026 Dan&apos;s Events. Все права защищены.</div>
